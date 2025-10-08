@@ -1,0 +1,184 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatbot Feedback</title>
+  <link rel="stylesheet" href="{% static 'chatbot/login.css' %}">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #000000, #ff8c00);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .feedback-container {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      text-align: center;
+      color: white;
+      width: 350px;
+      max-width: 90%;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: #ff8c00;
+    }
+
+    p {
+      margin-bottom: 20px;
+    }
+
+    .star-rating {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      font-size: 28px;
+      margin: 15px 0;
+      cursor: pointer;
+    }
+
+    .star {
+      color: #ccc;
+      transition: color 0.3s;
+    }
+
+    .star.selected {
+      color: #ff8c00;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 100px;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      resize: none;
+      font-size: 14px;
+    }
+
+    button, .logout-btn {
+      margin-top: 15px;
+      background: #ff8c00;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    button:hover, .logout-btn:hover {
+      background: #e67a00;
+      transform: scale(1.05);
+    }
+
+    .thank-you {
+      display: none;
+      font-size: 1.3rem;
+      color: #ff8c00;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="feedback-container">
+    <h1 id="feedback-heading">We value your feedback 📝</h1>
+    <p id="feedback-text">How was your experience with the chatbot?</p>
+
+
+    <div class="star-rating" id="star-rating">
+      <span class="star" data-value="1">&#9733;</span>
+      <span class="star" data-value="2">&#9733;</span>
+      <span class="star" data-value="3">&#9733;</span>
+      <span class="star" data-value="4">&#9733;</span>
+      <span class="star" data-value="5">&#9733;</span>
+    </div>
+
+    <form id="feedback-form">
+      {% csrf_token %}
+      <input type="hidden" name="rating" id="rating-value">
+      <textarea name="comment" placeholder="Leave a comment (optional)..."></textarea>
+      <button type="submit">Submit Feedback</button>
+    </form>
+
+    <div class="thank-you" id="thank-you">✅ Thank you for your feedback!</div>
+
+    <!-- 🚪 Logout Button (Under Feedback Form) -->
+    <form action="{% url 'logout' %}" method="POST" style="margin-top: 20px;">
+      {% csrf_token %}
+      <button type="submit" class="logout-btn">Logout</button>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const stars = document.querySelectorAll('.star');
+      const ratingInput = document.getElementById('rating-value');
+      const form = document.getElementById('feedback-form');
+      const thankYou = document.getElementById('thank-you');
+      const starRating = document.getElementById('star-rating');
+
+      // ⭐ Handle star selection
+      stars.forEach(star => {
+        star.addEventListener('click', () => {
+          const value = star.getAttribute('data-value');
+          ratingInput.value = value;
+
+          stars.forEach(s => s.classList.remove('selected'));
+          for (let i = 0; i < value; i++) {
+            stars[i].classList.add('selected');
+          }
+        });
+      });
+
+      // 📤 Handle form submission
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+
+        fetch("{% url 'feedback_view' %}", {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+          }
+        })
+        .then(async res => {
+          try {
+            const data = await res.json();
+            if (data.success) {
+              form.style.display = 'none';
+              starRating.style.display = 'none';
+              document.getElementById('feedback-text').style.display = 'none'; // ✅ hide the text too
+              document.getElementById('feedback-heading').style.display = 'none'; // ✅ hide the heading too
+              thankYou.style.display = 'block';
+            } else {
+              alert(data.error || 'Something went wrong. Please try again.');
+            }
+          } catch (error) {
+            alert('Unexpected response from server.');
+          }
+        })
+        .catch(err => {
+          console.error(err);
+          alert('An error occurred. Please try again later.');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

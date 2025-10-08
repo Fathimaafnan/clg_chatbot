@@ -1,0 +1,188 @@
+/*========== RESET ==========*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/*========== ANIMATED BACKGROUND (Orange & Black) ==========*/
+body {
+  height: 100vh;
+  width: 100%;
+  background: linear-gradient(-45deg, #ff8c00, #000000, #ff8c00, #000000);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+/*========== NAVBAR ==========*/
+.navbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: rgba(0, 0, 0, 0.7);
+  box-shadow: 0 0 15px rgba(255, 140, 0, 0.5);
+  position: fixed;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: white;
+}
+
+.logo span {
+  color: #ff8c00;
+}
+
+.nav-links a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #ff8c00;
+}
+
+/*========== WELCOME SECTION (CENTERED) ==========*/
+.welcome-section,
+.form-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
+  text-align: center;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.welcome-section h1 {
+  font-size: 2.5rem;
+  color: white;
+  margin-bottom: 15px;
+}
+
+.welcome-section h1 span {
+  color: #ff8c00;
+}
+
+.welcome-section p {
+  max-width: 650px;
+  color: #ddd;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.join-btn {
+  background: #ff8c00;
+  color: white;
+  padding: 12px 24px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.join-btn:hover {
+  background: #e67a00;
+  transform: scale(1.05);
+}
+
+/*========== REGISTER BOX ==========*/
+.form-section.hidden {
+  display: none;
+}
+
+.auth-card {
+  background: rgba(0, 0, 0, 0.85);
+  padding: 40px 30px;
+  border-radius: 15px;
+  width: 320px;
+  box-shadow: 0 0 25px rgba(255, 140, 0, 0.6);
+  text-align: center;
+  animation: slideUp 0.6s ease forwards;
+}
+
+.auth-card h2 {
+  color: #ff8c00;
+  margin-bottom: 20px;
+}
+
+.auth-form input,
+.auth-card input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  outline: none;
+  transition: 0.3s;
+}
+
+.auth-form input:focus,
+.auth-card input:focus {
+  border-color: #ff8c00;
+  box-shadow: 0 0 10px rgba(255, 140, 0, 0.6);
+}
+
+.auth-card button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: linear-gradient(90deg, #ff8c00, #ff4500);
+  color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.auth-card button:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 15px rgba(255, 140, 0, 0.7);
+}
+
+/*========== ANIMATIONS ==========*/
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-out {
+  opacity: 0;
+  transform: translateY(-30px);
+  pointer-events: none;
+}

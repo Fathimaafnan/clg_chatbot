@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IVY Chatbot 🤖</title>
+    <link rel="stylesheet" href="{% static 'chatbot/style.css' %}">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Header -->
+        <div class="chat-header">
+            <h2>Welcome, {{ user.username }}!</h2>
+
+            <!-- 🟠 Feedback Button (Top Right) -->
+            <a href="{% url 'feedback_page' %}" class="feedback-btn">Feedback</a>
+        </div>
+
+        <!-- Messages -->
+        <div class="chat-message" id="chat-messages">
+            <div class="message bot-message">
+                <div class="message-content">
+                    👋 Welcome to IVY Chatbot of College of Engineering Vadakara!<br>
+                    How can I help you today? 🤖
+                </div>
+            </div>
+        </div>
+
+        <!-- Input -->
+        <div class="chat-input-container">
+            <input type="text" id="user-input" placeholder="Type your message here...">
+            <button id="send-button">Send</button>
+        </div>
+    </div>
+
+    <!-- ✅ Global Django vars for script.js -->
+    <script>
+        const chat_ajax_url = "{% url 'chat_ajax' %}";
+        const csrf_token = "{{ csrf_token }}";
+    </script>
+    <script src="{% static 'chatbot/script.js' %}"></script>
+</body>
+</html>

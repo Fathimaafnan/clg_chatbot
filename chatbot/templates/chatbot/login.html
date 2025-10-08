@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - IVY Chatbot</title>
+    <link rel="stylesheet" href="{% static 'chatbot/login.css' %}">
+    <style>
+        /* Add this if not already in login.css */
+        .background {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="background">
+        <div class="auth-card">
+            <h1>Login to IVY Chatbot 🤖</h1>
+            <p class="description">Enter your credentials to start chatting instantly!</p>
+
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <p class="msg-{{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <form method="POST" class="auth-form">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Login</button>
+            </form>
+
+            <p class="signup">
+                Don’t have an account? <a href="{% url 'register' %}">Register here</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

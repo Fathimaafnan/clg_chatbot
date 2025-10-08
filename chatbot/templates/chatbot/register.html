@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register - CEV Enquiry Chatbot</title>
+  <link rel="stylesheet" href="{% static 'chatbot/login.css' %}">
+</head>
+<body>
+  <!-- ======= NAVBAR ======= -->
+  <header class="navbar">
+    <div class="logo">IVY<span>chatbot</span></div>
+    <nav class="nav-links">
+      <a href="http://www.cev.ac.in/" target="_blank">HOME</a>
+      <a href="https://www.cev.ac.in/en/overview/about-the-institution.html" target="_blank">OVERVIEW</a>
+      <a href="https://www.cev.ac.in/en/administration/organizational-structure.html" target="_blank">ADMINISTRATION</a>
+      <a href="https://www.cev.ac.in/en/contact-us.html" target="_blank">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- ======= WELCOME SECTION ======= -->
+  <div class="welcome-section" id="welcome-section">
+    <h1>Welcome to the <span>CEV Enquiry Chatbot 🤖</span></h1>
+    <p>
+      Your personal assistant for all things related to <b>College of Engineering Vadakara (CEV)</b>!  
+      Get instant answers about <b>admissions, departments, courses, facilities, placements</b>, and more.
+      <br><br>
+      Register now to begin chatting and make your college experience smoother, smarter, and faster!
+    </p>
+    <button class="join-btn" id="show-register">REGISTER NOW!</button>
+  </div>
+
+  <!-- ======= REGISTER FORM (HIDDEN INITIALLY) ======= -->
+  <div class="form-section hidden" id="register-section" 
+       data-register-url="{% url 'register' %}" 
+       data-login-url="{% url 'login' %}">
+    <div class="auth-card">
+      <h2>Create an Account</h2>
+      <form method="POST" id="register-form" action="{% url 'register' %}">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Enter Username" required>
+        <input type="email" name="email" placeholder="Enter Email" required>
+        <input type="password" name="password1" placeholder="Enter Password" required>
+        <input type="password" name="password2" placeholder="Confirm Password" required>
+        <button type="submit">Register</button>
+      </form>
+      <p class="signup">
+        Already have an account? <a href="{% url 'login' %}">Login here</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="{% static 'chatbot/script.js' %}"></script>
+</body>
+</html>
